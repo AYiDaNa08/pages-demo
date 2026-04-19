@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript基础知识练习</title>
+</head>
+<body>
+    <h1>JavaScript基础知识练习</h1>
+    <p>请打开浏览器控制台（F12 → Console）查看输出结果</p>
+
+    <script>
+        // ==================== 1. 变量的定义 ====================
+        var name = "Alice";      // var 声明的变量
+        let age = 30;            // let 声明的变量
+        const PI = 3.14;         // const 声明的常量
+
+        // 打印变量
+        console.log("Name: ", name);
+        console.log("Age: ", age);
+        console.log("PI: ", PI);
+
+        // ==================== 2. 变量的类型 ====================
+        console.log("typeof name: ", typeof name);   // string
+        console.log("typeof age: ", typeof age);     // number
+        console.log("typeof PI: ", typeof PI);       // number
+
+        // ==================== 3. JavaScript中的数据类型 ====================
+        let isStudent = true;                        // boolean 布尔型
+        console.log("typeof isStudent: ", typeof isStudent);   // boolean
+
+        let hobbies = ["reading", "coding", "traveling"];      // 数组
+        console.log("typeof hobbies: ", typeof hobbies);        // object
+
+        let person = { name: "Bob", age: 25 };                  // 对象
+        console.log("typeof person: ", typeof person);          // object
+
+        // ==================== 4. 运算符与表达式 ====================
+        let a = 10;
+        let b = 5;
+
+        // 算术运算符
+        console.log("a + b =", a + b);    // 加法：15
+        console.log("a - b =", a - b);    // 减法：5
+        console.log("a * b =", a * b);    // 乘法：50
+        console.log("a / b =", a / b);    // 除法：2
+        console.log("a % b =", a % b);    // 取模（余数）：0
+
+        // 赋值运算符
+        let c = 10;
+        c += 5;      // 等价于 c = c + 5
+        console.log("c += 5 :", c);       // 15
+
+        // 比较运算符
+        console.log("10 == '10' :", 10 == '10');     // 相等（值相等）：true
+        console.log("10 === '10' :", 10 === '10');   // 严格相等（值和类型都相等）：false
+        console.log("10 != 5 :", 10 != 5);           // 不等于：true
+        console.log("a > b :", a > b);               // 大于：true
+        console.log("a <= 10 :", a <= 10);           // 小于等于：true
+
+        // 逻辑运算符
+        let x = true;
+        let y = false;
+        console.log("x && y :", x && y);    // 逻辑与：false
+        console.log("x || y :", x || y);    // 逻辑或：true
+        console.log("!x :", !x);            // 逻辑非：false
+
+        // 三元运算符（条件运算符）
+        let num = 8;
+        let result = (num % 2 === 0) ? "偶数" : "奇数";
+        console.log("num 是:", result);
+
+        // ==================== 5. 流程控制 ====================
+        let score = 85;
+        if (score >= 90) {
+            console.log("Grade: A");
+        } else if (score >= 80) {
+            console.log("Grade: B");
+        } else if (score >= 70) {
+            console.log("Grade: C");
+        } else {
+            console.log("Grade: F");
+        }
+
+        // switch 语句
+        let day = 3;
+        switch (day) {
+            case 1:
+                console.log("星期一");
+                break;
+            case 2:
+                console.log("星期二");
+                break;
+            case 3:
+                console.log("星期三");
+                break;
+            default:
+                console.log("其他日期");
+        }
+
+        // ==================== 6. 循环控制 ====================
+        // for 循环
+        for (let i = 0; i < 5; i++) {
+            console.log("For loop iteration: ", i);
+        }
+
+        // while 循环
+        let j = 0;
+        while (j < 5) {
+            console.log("While loop iteration: ", j);
+            j++;
+        }
+
+        // do...while 循环
+        let k = 0;
+        do {
+            console.log("Do-while loop iteration: ", k);
+            k++;
+        } while (k < 3);
+
+        // for...of 循环（遍历数组）
+        let colors = ["红色", "绿色", "蓝色"];
+        for (let color of colors) {
+            console.log("颜色:", color);
+        }
+
+        // ==================== 7. 函数定义与调用 ====================
+        // 函数声明
+        function greet(name) {
+            return "Hello, " + name + "!";
+        }
+        console.log(greet("Alice"));
+
+        // 函数表达式
+        const square = function(n) {
+            return n * n;
+        };
+        console.log("5的平方是:", square(5));
+
+        // 箭头函数（ES6）
+        const add = (p, q) => p + q;
+        console.log("3 + 7 =", add(3, 7));
+
+        // 带默认参数的函数
+        function sayHello(name = "游客") {
+            return "你好，" + name;
+        }
+        console.log(sayHello());
+        console.log(sayHello("张三"));
+
+        // ==================== 8. 数组常用方法 ====================
+        let nums = [1, 2, 3, 4, 5];
+        
+        // forEach 遍历
+        nums.forEach(function(item) {
+            console.log("数组元素:", item);
+        });
+        
+        // map 映射
+        let doubled = nums.map(n => n * 2);
+        console.log("原数组:", nums);
+        console.log("每个元素乘以2:", doubled);
+        
+        // filter 过滤
+        let evens = nums.filter(n => n % 2 === 0);
+        console.log("偶数:", evens);
+        
+        // reduce 累加
+        let sum = nums.reduce((total, n) => total + n, 0);
+        console.log("总和:", sum);
+
+        // ==================== 9. 对象操作 ====================
+        let student = {
+            name: "李明",
+            age: 20,
+            major: "计算机科学",
+            sayHi: function() {
+                return "我是" + this.name;
+            }
+        };
+        
+        console.log("学生姓名:", student.name);
+        console.log("学生年龄:", student.age);
+        console.log(student.sayHi());
+        
+        // 添加新属性
+        student.grade = 88;
+        console.log("学生成绩:", student.grade);
+        
+        // 遍历对象属性
+        for (let key in student) {
+            console.log(key + ":", student[key]);
+        }
+
+        // ==================== 10. 作用域演示 ====================
+        let globalVar = "全局变量";
+        
+        function testScope() {
+            let localVar = "局部变量";
+            console.log("函数内部访问全局:", globalVar);
+            console.log("函数内部访问局部:", localVar);
+        }
+        
+        testScope();
+        // console.log(localVar);  // 取消注释会报错，局部变量外部无法访问
+        console.log("外部访问全局:", globalVar);
+    </script>
+</body>
+</html>
